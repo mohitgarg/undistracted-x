@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Hand-written stand-in for X's page structure. Not captured from the live site. -->
+<html><body>
+<header role="banner"><nav role="navigation">
+  <a id="nav-home" href="/home" data-testid="AppTabBar_Home_Link">Home</a>
+  <a id="nav-explore" href="/explore" data-testid="AppTabBar_Explore_Link">Explore</a>
+  <a id="nav-notifications" href="/notifications" data-testid="AppTabBar_Notifications_Link">Notifications</a>
+  <a id="nav-messages" href="/i/chat">Chat</a>
+  <a id="nav-grok" href="/i/grok">Grok</a>
+  <a id="nav-bookmarks" href="/i/bookmarks">Bookmarks</a>
+  <a id="nav-lists" href="/me/lists">Lists</a>
+  <a id="nav-premium" href="/i/premium_sign_up">Premium</a>
+  <a id="nav-profile" href="/me" data-testid="AppTabBar_Profile_Link">Profile</a>
+  <button id="nav-more" data-testid="AppTabBar_More_Menu">More</button>
+</nav><a id="post-button" data-testid="SideNav_NewTweet_Button">Post</a></header>
+<main>
+<div data-testid="primaryColumn">
+  <input id="search" data-testid="SearchBox_Search_Input">
+  <div role="tablist">
+    <div role="presentation" id="tab-foryou"><div role="tab" aria-selected="true">Für dich</div></div>
+    <div role="presentation" id="tab-following"><div role="tab" aria-selected="false" aria-haspopup="menu">Folge ich</div></div>
+    <div role="presentation" id="tab-list"><div role="tab" aria-selected="false">News list</div></div>
+  </div>
+  <section>
+    <div data-testid="cellInnerDiv"><div id="post"><article>Post<div data-testid="placementTracking">video</div></article></div></div>
+    <div data-testid="cellInnerDiv"><div id="ad"><div data-testid="placementTracking"><article>Ad</article></div></div></div>
+    <div data-testid="cellInnerDiv"><div id="suggest-heading"><h2>Heading</h2></div></div>
+    <div data-testid="cellInnerDiv"><div id="suggest-user"><button data-testid="UserCell">Someone</button></div></div>
+    <div data-testid="cellInnerDiv"><div id="post-after"><article>Later post</article></div></div>
+  </section>
+</div>
+<div id="right" data-testid="sidebarColumn">Trends</div>
+</main>
+<script>
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  window.sort = 'popular';
+  window.menuOpens = 0;
+  tabs.forEach((tab, index) => tab.addEventListener('click', () => {
+    if (index === 1 && tab.getAttribute('aria-selected') === 'true') {
+      window.menuOpens++;
+      const menu = document.createElement('div');
+      menu.setAttribute('role', 'menu');
+      for (const name of ['popular', 'recent']) {
+        const item = document.createElement('div');
+        item.setAttribute('role', 'menuitem');
+        item.textContent = name === 'recent' ? 'Neueste' : 'Beliebt';
+        item.onclick = () => { window.sort = name; menu.remove(); };
+        menu.append(item);
+      }
+      document.body.append(menu);
+      return;
+    }
+    tabs.forEach((other) => other.setAttribute('aria-selected', String(other === tab)));
+  }));
+</script>
+</body></html>

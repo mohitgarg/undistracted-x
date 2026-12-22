@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Undistracted for X",
+  "version": "0.1.0",
+  "description": "Only the people you follow, newest first. Hides For You, trends, suggestions and ads on X. Not affiliated with X Corp.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage"],
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "Undistracted for X" },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*"],
+      "css": ["content.css"],
+      "js": ["settings.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

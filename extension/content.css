@@ -1,0 +1,43 @@
+/* Every rule is gated on a token in <html data-ux-hide>, set by content.js. */
+
+/* Page */
+html[data-ux-hide~='right-column'] [data-testid='sidebarColumn'],
+html[data-ux-hide~='drawers'] :is([data-testid='GrokDrawer'], [data-testid='DMDrawer'], [data-testid='chat-drawer-root']) {
+  display: none !important;
+}
+
+/* Explore keeps its search box and loses its tabs, trends and news. */
+html[data-ux-hide~='trends'][data-ux-page='explore'] [data-testid='primaryColumn'] :is([role='tablist'], section, [data-testid='cellInnerDiv']) {
+  display: none !important;
+}
+
+/* Feed. X positions feed cells itself, so empty a cell rather than remove it. */
+html[data-ux-hide~='for-you'][data-ux-page='home'] [data-ux-for-you] {
+  display: none !important;
+}
+/* placementTracking also appears inside normal posts (videos); only ads are wrapped by it. */
+html[data-ux-hide~='ads'] [data-testid='cellInnerDiv']:has([data-testid='placementTracking'] article) > * {
+  display: none !important;
+}
+html[data-ux-hide~='suggestions'] [data-testid='cellInnerDiv']:has([data-testid='inlinePrompt']) > *,
+html[data-ux-hide~='suggestions'][data-ux-page='home'] [data-testid='cellInnerDiv']:not(:has(article)):has(h2, [data-testid='UserCell'], a[href^='/i/connect_people']) > *,
+/* "Discover more" below a conversation: its heading and everything after it. */
+html[data-ux-hide~='suggestions'][data-ux-page='post'] [data-testid='cellInnerDiv']:not(:has(article)):has(h2) > *,
+html[data-ux-hide~='suggestions'][data-ux-page='post'] [data-testid='cellInnerDiv']:not(:has(article)):has(h2) ~ [data-testid='cellInnerDiv'] > * {
+  display: none !important;
+}
+
+/* Left menu */
+html[data-ux-hide~='nav-search'] header nav [data-testid='AppTabBar_Explore_Link'],
+html[data-ux-hide~='nav-notifications'] header nav [data-testid='AppTabBar_Notifications_Link'],
+html[data-ux-hide~='nav-messages'] header nav :is([data-testid='AppTabBar_DirectMessage_Link'], a[href^='/messages'], a[href^='/i/chat']),
+html[data-ux-hide~='nav-saved'] header nav :is(a[href^='/i/bookmarks'], a[href$='/lists']),
+html[data-ux-hide~='nav-more'] header nav [data-testid='AppTabBar_More_Menu'],
+html[data-ux-hide~='nav-other'] header nav a:not([data-testid^='AppTabBar_'], [href^='/messages'], [href^='/i/chat'], [href^='/i/bookmarks'], [href$='/lists']) {
+  display: none !important;
+}
+
+/* Keeps the sort menu from flashing while content.js picks Recent. */
+html[data-ux-sorting] [role='menu'] {
+  opacity: 0 !important;
+}
